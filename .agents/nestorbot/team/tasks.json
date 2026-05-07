@@ -306,14 +306,16 @@
     {
       "id": 26,
       "title": "Auditor\u00eda de seguridad: verificar SQL injection, XSS, CSRF",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "HIGH",
       "assigned_to": "Security",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T19:58:40.195144",
       "created_by": "NestorBot",
-      "updated_at": "2026-04-10T19:59:17.939213"
+      "updated_at": "2026-05-07T08:34:01.750434",
+      "last_commit": "e589371",
+      "last_commit_msg": "chore: update task #23 status to REVIEW"
     },
     {
       "id": 27,
