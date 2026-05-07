@@ -200,14 +200,16 @@
     {
       "id": 18,
       "title": "Implementar PUT /api/productos/:id para actualizar producto",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "HIGH",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T19:57:12.039865",
       "created_by": "NestorBot",
-      "updated_at": "2026-04-10T19:59:17.612383"
+      "updated_at": "2026-05-07T08:11:50.133098",
+      "last_commit": "542fb91",
+      "last_commit_msg": "chore: update task #25 to REVIEW (post-commit hook)"
     },
     {
       "id": 19,

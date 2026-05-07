@@ -1,0 +1,40 @@
+{
+  "agents": [
+    {
+      "agent_id": "agent_2f3c4352",
+      "role": "FrontendTester",
+      "prompt": "Ejecutar auditor\u00eda A11y con axe-core en frontend/login.html. Usar checklist en .antigravity/a11y/CHECKLIST_A11Y.md. Reportar violaciones WCAG 2.1 AA.",
+      "status": "RUNNING",
+      "pid": 20549,
+      "started_at": "2026-04-07T19:27:10.029993",
+      "completed_at": null,
+      "exit_code": null,
+      "assigned_task": null,
+      "tools": [
+        "Bash",
+        "Read",
+        "Glob",
+        "Grep"
+      ],
+      "simple_mode": true
+    },
+    {
+      "agent_id": "agent_60a2e22b",
+      "role": "FrontendTester",
+      "prompt": "Ejecutar auditor\u00eda A11y con axe-core en frontend/index.html. Usar checklist en .antigravity/a11y/CHECKLIST_A11Y.md. Reportar violaciones WCAG 2.1 AA.",
+      "status": "RUNNING",
+      "pid": 20621,
+      "started_at": "2026-04-07T19:27:13.808563",
+      "completed_at": null,
+      "exit_code": null,
+      "assigned_task": null,
+      "tools": [
+        "Bash",
+        "Read",
+        "Glob",
+        "Grep"
+      ],
+      "simple_mode": true
+    }
+  ]
+}

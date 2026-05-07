@@ -123,7 +123,7 @@ El archivo `.env` contiene credenciales sensibles:
 - ✅ Etiquetas semánticas (main, nav, lang=es)
 - ✅ Skip links implementados
 - ✅ Focus visible CSS
-- ✅ Auditoría existente (.antigravity/a11y/)
+- ✅ Auditoría existente (.agents/nestorbot/a11y/)
 - ⚠️ Tablas sin scope (parcial)
 
 ### Mejoras Pendientes
