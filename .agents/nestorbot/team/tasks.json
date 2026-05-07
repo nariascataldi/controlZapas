@@ -228,14 +228,16 @@
     {
       "id": 20,
       "title": "Testing responsive /login.html en 5 viewports (375px, 768px, 1024px, 1440px, 1920px)",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T19:57:46.086691",
       "created_by": "NestorBot",
-      "updated_at": "2026-04-10T19:59:17.669305"
+      "updated_at": "2026-05-07T08:33:22.556142",
+      "last_commit": "094cc65",
+      "last_commit_msg": "chore: update task #19 status to REVIEW (post-commit hook)"
     },
     {
       "id": 21,
