@@ -63,6 +63,7 @@ model Cliente {
   updatedAt DateTime? @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
   ventas    Venta[]
 
+  @@index([nombre], map: "idx_clientes_nombre")
   @@map("clientes")
 }
 
@@ -83,6 +84,7 @@ model Venta {
 
   @@index([fecha], map: "idx_ventas_fecha")
   @@index([vendedorId], map: "idx_ventas_vendedor")
+  @@index([fecha, vendedorId], map: "idx_ventas_fecha_vendedor")
   @@map("ventas")
 }
 

@@ -44,13 +44,14 @@
     {
       "id": 25,
       "title": "Code review de todo el c\u00f3digo nuevo (auth, usuarios, productos, ventas)",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "Revisor",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T19:58:40.165051",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:42:31.093106"
     },
     {
       "id": 25,
@@ -250,13 +251,14 @@
     {
       "id": 70,
       "title": "Revisar dependencias package.json desactualizadas",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "Executor",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:50.608828"
     },
     {
       "id": 71,
@@ -345,79 +347,86 @@
     {
       "id": 78,
       "title": "Agregar \u00edndice en Cliente.nombre para text search",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "DB",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:26.663545"
     },
     {
       "id": 79,
       "title": "Verificar migration add_cloudinary_public_id aplicada",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "LOW",
       "assigned_to": "DB",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:30.971383"
     },
     {
       "id": 80,
       "title": "Agregar \u00edndice compuesto Venta(fecha, vendedorId)",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "LOW",
       "assigned_to": "DB",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:26.694903"
     },
     {
       "id": 81,
       "title": "Investigar y corregir workflow Tests - 18 runs fallando",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "QA",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:31.005002"
     },
     {
       "id": 82,
       "title": "Agregar tests para endpoint /api/clientes",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "QA",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:31.034243"
     },
     {
       "id": 83,
       "title": "Agregar tests para endpoint /api/reportes",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "QA",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:31.063192"
     },
     {
       "id": 84,
       "title": "Configurar GitHub Actions para CI automatizado",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "Executor",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:50.639552"
     }
   ],
   "members": [
