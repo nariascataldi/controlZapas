@@ -9,7 +9,7 @@ Sistema de gestión de stock y ventas para tienda de zapatillas.
 | Frontend   | Bootstrap   |
 | Backend    | Node.js     |
 | API        | Express     |
-| Database   | Supabase    |
+| Database   | Supabase / PostgreSQL local |
 | Storage    | Cloudinary  |
 | Hosting    | Vercel      |
 
@@ -128,17 +128,38 @@ node tests/a11y_audit.js
 3. Abrir: `http://localhost:3000`.
 4. Para pruebas manuales externas: `npx -y tunnelmole 3000`.
 
-## Variables de Entorno
+### Comandos de Base de Datos
 
-| Variable              | Descripción                              |
-|-----------------------|------------------------------------------|
-| DATABASE_URL          | URL de conexión a Supabase                |
-| SUPABASE_SERVICE_KEY  | Clave de servicio de Supabase            |
-| CLOUDINARY_CLOUD_NAME | Nombre de cloud en Cloudinary           |
-| CLOUDINARY_API_KEY    | API Key de Cloudinary                   |
-| CLOUDINARY_API_SECRET | API Secret de Cloudinary                |
-| JWT_SECRET            | Secreto para tokens JWT                 |
-| PORT                  | Puerto del servidor (default: 3000)     |
+El proyecto soporta dos proveedores de base de datos: **Supabase** (cloud) y **PostgreSQL local**.
+
+#### PostgreSQL Local
+
+```bash
+cd backend
+npm run dev:local          # Iniciar servidor con PostgreSQL local
+npm run db:local:migrate   # Crear migraciones local
+npm run db:local:push     # Push schema a local
+npm run db:local:reset    # Resetear DB local
+npm run db:generate:local # Generar cliente Prisma local
+```
+
+#### Supabase (default)
+
+```bash
+cd backend
+npm run dev               # Iniciar servidor con Supabase
+npm run db:supabase:migrate # Crear migraciones
+npm run db:supabase:push   # Push schema a Supabase
+npm run db:generate        # Generar cliente Prisma
+```
+
+#### Variables de Entorno
+
+| Variable | Descripción | Ejemplo |
+|----------|-------------|---------|
+| DB_PROVIDER | Proveedor: `supabase` o `local` | `local` |
+| DATABASE_URL | URL de Supabase (cloud) | `postgresql://...` |
+| DATABASE_URL_LOCAL | URL de PostgreSQL local | `postgresql://postgres:postgres@localhost:5432/controlzapas` |
 
 ## Despliegue
 
