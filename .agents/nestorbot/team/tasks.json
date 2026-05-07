@@ -214,14 +214,16 @@
     {
       "id": 19,
       "title": "Implementar DELETE /api/productos/:id para eliminar producto",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "HIGH",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T19:57:30.282639",
       "created_by": "NestorBot",
-      "updated_at": "2026-04-10T19:59:17.641642"
+      "updated_at": "2026-05-07T08:32:37.941023",
+      "last_commit": "644940d",
+      "last_commit_msg": "refactor: migrate .antigravity to .agents/nestorbot"
     },
     {
       "id": 20,
