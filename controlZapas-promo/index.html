@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>controlZapas - Promo</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --surface: #f5f6f7;
+      --surface-container-low: #eff1f2;
+      --surface-container-lowest: #ffffff;
+      --primary: #0049e6;
+      --primary-container: #829bff;
+      --on-surface: #2c2f30;
+      --on-surface-variant: #5a5d5f;
+      --error: #b41340;
+      --success: #007755;
+    }
+    
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--surface);
+      font-family: 'Inter', sans-serif;
+    }
+    
+    #promo {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    
+    .scene {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 48px 64px;
+      background: var(--surface);
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    
+    .badge {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .badge-success { background: rgba(0, 119, 85, 0.12); color: var(--success); }
+    .badge-warning { background: rgba(180, 19, 64, 0.12); color: var(--error); }
+    
+    .scene-content { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+    
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    
+    .metric-card {
+      background: var(--surface-container-lowest);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .metric-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--on-surface);
+      letter-spacing: -0.02em;
+    }
+    
+    .metric-label {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    
+    .chart-container {
+      flex: 1;
+      background: var(--surface-container-lowest);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .chart-title { font-size: 14px; font-weight: 600; color: var(--on-surface); margin-bottom: 16px; }
+    
+    .chart { flex: 1; display: flex; align-items: flex-end; gap: 8px; padding-bottom: 8px; }
+    
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-container) 100%);
+      border-radius: 4px 4px 0 0;
+      min-width: 20px;
+    }
+    
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1; }
+    
+    .product-card {
+      background: var(--surface-container-lowest);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    
+    .product-name { font-size: 14px; font-weight: 600; color: var(--on-surface); }
+    .product-sku { font-size: 11px; color: var(--on-surface-variant); font-weight: 500; text-transform: uppercase; }
+    .product-stock { font-size: 12px; font-weight: 600; margin-top: auto; }
+    .stock-low { color: var(--error); }
+    .stock-ok { color: var(--success); }
+    
+    .stock-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--error);
+      color: white;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    
+    .whatsapp-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-container-lowest);
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 400px;
+    }
+    
+    .wa-header { background: var(--primary); padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+    
+    .wa-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+    
+    .wa-title { color: white; font-size: 15px; font-weight: 600; }
+    .wa-subtitle { color: rgba(255,255,255,0.7); font-size: 12px; }
+    .wa-messages { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    
+    .wa-message {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    
+    .wa-message-received {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+    }
+    
+    .wa-message-sent {
+      background: var(--primary);
+      color: white;
+      border-bottom-right-radius: 4px;
+      align-self: flex-end;
+    }
+    
+    .wa-timestamp { font-size: 10px; color: var(--on-surface-variant); text-align: center; margin-top: 8px; }
+    .scene-title { font-size: 28px; font-weight: 700; color: var(--on-surface); letter-spacing: -0.02em; }
+    .scene-subtitle { font-size: 16px; color: var(--on-surface-variant); }
+  </style>
+</head>
+<body>
+  <div id="promo" data-composition-id="promo" data-start="0" data-width="1920" data-height="1080">
+    
+    <div id="scene-1" class="scene">
+      <div class="header">
+        <div class="logo">controlZapas</div>
+        <span class="badge badge-success">Admin Online</span>
+      </div>
+      <div class="scene-content">
+        <div>
+          <h1 class="scene-title">Dashboard de Administración</h1>
+          <p class="scene-subtitle">Resumen de métricas clave en tiempo real</p>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card">
+            <span class="metric-value">$12,450</span>
+            <span class="metric-label">Ventas Totales</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">85%</span>
+            <span class="metric-label">Rotación Inventario</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">247</span>
+            <span class="metric-label">Productos Vendidos</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Tendencia de Ventas - Últimos 7 días</div>
+          <div class="chart">
+            <div class="bar" style="height: 45%;"></div>
+            <div class="bar" style="height: 62%;"></div>
+            <div class="bar" style="height: 38%;"></div>
+            <div class="bar" style="height: 78%;"></div>
+            <div class="bar" style="height: 55%;"></div>
+            <div class="bar" style="height: 90%;"></div>
+            <div class="bar" style="height: 72%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="scene-2" class="scene" style="display: none;">
+      <div class="header">
+        <div class="logo">controlZapas</div>
+        <span class="badge badge-warning">Stock Bajo</span>
+      </div>
+      <div class="scene-content">
+        <div>
+          <h1 class="scene-title">Maestro de Productos</h1>
+          <p class="scene-subtitle">Organización por SKUs únicos (talla y color)</p>
+        </div>
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="stock-badge">STOCK BAJO</span>
+            <span class="product-name">Nike Air Max 90</span>
+            <span class="product-sku">SKU: NAM90-BLK-42</span>
+            <span class="product-stock stock-low">3 unidades</span>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Adidas Ultraboost</div>
+            <div class="product-sku">SKU: AUB-WHT-43</div>
+            <div class="product-stock stock-ok">28 unidades</div>
+          </div>
+          <div class="product-card">
+            <span class="stock-badge">STOCK BAJO</span>
+            <span class="product-name">Nike Dunk Low</span>
+            <span class="product-sku">SKU: NDL-GRY-41</span>
+            <span class="product-stock stock-low">5 unidades</span>
+          </div>
+          <div class="product-card">
+            <div class="product-name">New Balance 550</div>
+            <div class="product-sku">SKU: NB550-GRN-40</div>
+            <div class="product-stock stock-ok">15 unidades</div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Puma Suede Classic</div>
+            <div class="product-sku">SKU: PSC-BLU-42</div>
+            <div class="product-stock stock-ok">32 unidades</div>
+          </div>
+          <div class="product-card">
+            <span class="stock-badge">STOCK BAJO</span>
+            <span class="product-name">Converse Chuck 70</span>
+            <span class="product-sku">SKU: CC70-BLK-44</span>
+            <span class="product-stock stock-low">2 unidades</span>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Reebok Club C</div>
+            <div class="product-sku">SKU: RCC-WHT-39</div>
+            <div class="product-stock stock-ok">18 unidades</div>
+          </div>
+          <div class="product-card">
+            <div class="product-name">Vans Old Skool</div>
+            <div class="product-sku">SKU: VOS-NAV-41</div>
+            <div class="product-stock stock-ok">24 unidades</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="scene-3" class="scene" style="display: none; align-items: center; justify-content: center;">
+      <div class="whatsapp-container">
+        <div class="wa-header">
+          <div class="wa-avatar">CZ</div>
+          <div>
+            <div class="wa-title">controlZapas</div>
+            <div class="wa-subtitle">Última vez visto: ahora</div>
+          </div>
+        </div>
+        <div class="wa-messages">
+          <div class="wa-message wa-message-received">
+            ¡Hola! Te confirmo que tienes disponible el modelo <strong>Nike Air Max 90</strong> en talla 42. ¿Te interesa?
+          </div>
+          <div class="wa-message wa-message-sent">
+            ¡Perfecto! Sí, lo quiero. ¿Aún está disponible?
+          </div>
+          <div class="wa-message wa-message-received">
+            ¡Sí! acabas de confirmar tu pedido. Te llegará el código de seguimiento en 24 horas. 🇦🇷
+          </div>
+          <div class="wa-timestamp">10:42 ✓✓</div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    
+    const tl = gsap.timeline({ paused: true });
+    
+    // Scene 1 entrance (0-3s)
+    tl.from("#scene-1 .logo", { y: -20, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.from("#scene-1 .badge", { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.4);
+    tl.from("#scene-1 .scene-title", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+    tl.from("#scene-1 .scene-subtitle", { y: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.5);
+    tl.from("#scene-1 .metric-card", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.1 }, 0.6);
+    tl.from("#scene-1 .bar", { scaleY: 0, transformOrigin: "bottom", duration: 0.8, ease: "power2.out", stagger: 0.08 }, 1.2);
+    
+    // Scene 1 exit & Scene 2 transition
+    tl.to("#scene-1", { opacity: 0, duration: 0.5, ease: "power2.in" }, 2.5);
+    tl.call(function() {
+      document.getElementById('scene-1').style.display = 'none';
+      document.getElementById('scene-2').style.display = 'flex';
+    }, null, 3);
+    tl.set("#scene-2", { opacity: 1 }, 3);
+    
+    // Scene 2 entrance (3-7s)
+    tl.from("#scene-2 .logo", { y: -20, opacity: 0, duration: 0.5, ease: "power3.out" }, 3.2);
+    tl.from("#scene-2 .badge", { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 3.4);
+    tl.from("#scene-2 .scene-title", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, 3.3);
+    tl.from("#scene-2 .scene-subtitle", { y: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 3.5);
+    tl.from("#scene-2 .product-card", { y: 30, opacity: 0, duration: 0.5, ease: "power2.out", stagger: 0.08 }, 3.6);
+    tl.from("#scene-2 .stock-badge", { scale: 0, transformOrigin: "center", duration: 0.4, ease: "back.out(1.7)" }, 3.9);
+    
+    // Scene 2 exit & Scene 3 transition
+    tl.to("#scene-2", { opacity: 0, duration: 0.5, ease: "power2.in" }, 6.5);
+    tl.call(function() {
+      document.getElementById('scene-2').style.display = 'none';
+      document.getElementById('scene-3').style.display = 'flex';
+    }, null, 7);
+    tl.set("#scene-3", { opacity: 1 }, 7);
+    
+    // Scene 3 entrance (7-10s)
+    tl.from("#scene-3 .whatsapp-container", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, 7.3);
+    tl.from("#scene-3 .wa-message", { y: 10, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.15 }, 7.6);
+    tl.from("#scene-3 .wa-timestamp", { opacity: 0, duration: 0.3 }, 8.0);
+    
+    // Final fade out
+    tl.to("#scene-3", { opacity: 0, duration: 0.5, ease: "power2.in" }, 9.5);
+    
+    window.__timelines["promo"] = tl;
+  </script>
+</body>
+</html>
