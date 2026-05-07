@@ -71,7 +71,7 @@ app.use('/api/auth', authLimiter, require('./routes/auth').router);
 app.use('/api/productos', require('./routes/productos'));
 app.use('/api/ventas', require('./routes/ventas'));
 app.use('/api/usuarios', require('./routes/usuarios'));
-app.use('/api/productos', require('./routes/imagenes'));
+app.use('/api/imagenes', require('./routes/imagenes'));
 app.use('/api/stats', require('./routes/stats'));
 app.use('/api/export', require('./routes/export'));
 

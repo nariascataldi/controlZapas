@@ -3,11 +3,22 @@ const router = express.Router();
 const prisma = require('../prisma');
 const { verificarToken, soloAdmin } = require('./auth');
 
+const METODOS_PAGO_VALIDOS = ['Efectivo', 'Transferencia', 'MercadoPago', 'TarjetaCredito', 'TarjetaDebito'];
+const ESTADOS_VALIDOS = ['Pagado', 'Pendiente', 'Cancelado', 'Reembolsado'];
+
 router.post('/', verificarToken, async (req, res) => {
     const { cliente_nombre, contacto, detalles, total, metodo_pago, estado } = req.body;
     
     if (!cliente_nombre || !detalles || !Array.isArray(detalles) || total === undefined) {
         return res.status(400).json({ error: 'Datos de venta incompletos o inválidos' });
+    }
+
+    if (metodo_pago && !METODOS_PAGO_VALIDOS.includes(metodo_pago)) {
+        return res.status(400).json({ error: `Método de pago inválido. Valores permitidos: ${METODOS_PAGO_VALIDOS.join(', ')}` });
+    }
+
+    if (estado && !ESTADOS_VALIDOS.includes(estado)) {
+        return res.status(400).json({ error: `Estado inválido. Valores permitidos: ${ESTADOS_VALIDOS.join(', ')}` });
     }
 
     const vendedor_id = req.user.id;

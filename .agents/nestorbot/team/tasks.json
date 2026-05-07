@@ -112,13 +112,14 @@
     {
       "id": 32,
       "title": "Eliminar credenciales expuestas de Git y rotarlas",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "CRITICAL",
       "assigned_to": "Security",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T17:54:11.256490",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:40:03.031730"
     },
     {
       "id": 34,
@@ -248,79 +249,86 @@
     {
       "id": 71,
       "title": "Corregir endpoint duplicado /api/productos en server.js:71 y 74",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:41:06.008604"
     },
     {
       "id": 72,
       "title": "Corregir endpoint duplicado /export/pdf en export.js l\u00edneas 181-298 y 300-417",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:41:06.038893"
     },
     {
       "id": 73,
       "title": "Eliminar 18 console.log en routes/auth.js",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:41:06.069351"
     },
     {
       "id": 74,
       "title": "Agregar validaci\u00f3n campos requeridos en POST /api/productos",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:41:06.100015"
     },
     {
       "id": 75,
       "title": "Validaci\u00f3n enum metodo_pago/estado en POST /api/ventas",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:41:06.128826"
     },
     {
       "id": 76,
       "title": "Corregir API incorrecta prisma.variante.fields.stockMinimo en ventas.js:300",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:41:06.158948"
     },
     {
       "id": 77,
       "title": "Actualizar jest ^30.3.0 a versi\u00f3n estable",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "Backend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:41:06.188245"
     },
     {
       "id": 78,
