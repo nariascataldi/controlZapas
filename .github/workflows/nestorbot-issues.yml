@@ -1,0 +1,115 @@
+name: NestorBot Issues Sync
+
+on:
+  issues:
+    types: [opened, closed, edited]
+  issue_comment:
+    types: [created, edited]
+
+jobs:
+  sync-issues:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Ensure tasks file exists
+        run: |
+          mkdir -p .antigravity/team
+
+      - name: Sync issue to tasks.json
+        run: |
+          python3 << 'EOF'
+          import json
+          import os
+          import sys
+
+          issue_title = "${{ github.event.issue.title }}"
+          issue_number = "${{ github.event.issue.number }}"
+          issue_state = "${{ github.event.issue.state }}"
+          issue_body = "${{ github.event.issue.body }}"[:500] or ""
+          action = "${{ github.event.action }}"
+
+          tasks_file = ".antigravity/team/tasks.json"
+
+          # Load existing data
+          if os.path.exists(tasks_file):
+              with open(tasks_file) as f:
+                  data = json.load(f)
+          else:
+              data = {"tasks": [], "team": {}, "settings": {}}
+
+          # Map GitHub issue state to NestorBot status
+          status_map = {
+              "open": "TODO",
+              "closed": "DONE"
+          }
+
+          nestor_status = status_map.get(issue_state, "TODO")
+
+          # Find existing task for this issue
+          existing_task = None
+          for task in data.get('tasks', []):
+              if task.get('source') == 'github' and task.get('issue_number') == issue_number:
+                  existing_task = task
+                  break
+
+          if action == "opened":
+              if not existing_task:
+                  new_task = {
+                      "id": len(data.get('tasks', [])) + 1,
+                      "title": issue_title,
+                      "description": issue_body,
+                      "status": nestor_status,
+                      "source": "github",
+                      "issue_number": issue_number,
+                      "created_at": "${{ github.event.issue.created_at }}",
+                      "updated_at": "${{ github.event.issue.updated_at }}"
+                  }
+                  data['tasks'].append(new_task)
+                  print(f"✅ Nueva tarea creada desde issue #{issue_number}")
+              else:
+                  existing_task['status'] = nestor_status
+                  existing_task['updated_at'] = "${{ github.event.issue.updated_at }}"
+                  print(f"✅ Tarea actualizada desde issue #{issue_number}")
+
+          elif action == "closed":
+              if existing_task:
+                  existing_task['status'] = "DONE"
+                  existing_task['updated_at'] = "${{ github.event.issue.updated_at }}"
+                  print(f"✅ Tarea #{existing_task['id']} marcada como DONE")
+
+          elif action == "edited":
+              if existing_task:
+                  existing_task['title'] = issue_title
+                  existing_task['description'] = issue_body
+                  existing_task['updated_at'] = "${{ github.event.issue.updated_at }}"
+                  print(f"✅ Tarea #{existing_task['id']} actualizada")
+
+          # Save updated data
+          with open(tasks_file, 'w') as f:
+              json.dump(data, f, indent=2)
+
+          print(f"ℹ️ tasks.json actualizado")
+          EOF
+
+      - name: Commit changes
+        run: |
+          git config --local user.email "nestorbot[bot]@users.noreply.github.com"
+          git config --local user.name "NestorBot"
+          git add .antigravity/team/tasks.json
+          git diff --staged --quiet || git commit -m "chore: sync GitHub issues to NestorBot tasks"
+
+      - name: Push changes
+        run: |
+          git push || echo "No changes to push"
+
+  notify:
+    runs-on: ubuntu-latest
+    needs: sync-issues
+    if: always()
+    steps:
+      - name: Create dispatch event
+        run: |
+          echo "✅ Sincronización de issues completada"
+          echo "   Estado: ${{ needs.sync-issues.result }}"

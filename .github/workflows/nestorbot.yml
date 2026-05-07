@@ -1,0 +1,115 @@
+name: NestorBot Validation
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validate-task:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Find tasks.json
+        id: find-tasks
+        run: |
+          if [ -f ".antigravity/team/tasks.json" ]; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Validate active task exists
+        if: steps.find-tasks.outputs.exists == 'true'
+        id: validate-task
+        run: |
+          python3 << 'EOF'
+          import json
+          import sys
+          import os
+
+          tasks_file = ".antigravity/team/tasks.json"
+          try:
+              with open(tasks_file) as f:
+                  data = json.load(f)
+              
+              # Buscar tarea IN_PROGRESS
+              active_task = None
+              for task in data.get('tasks', []):
+                  if task.get('status') == 'IN_PROGRESS':
+                      active_task = task
+                      break
+              
+              if active_task:
+                  print(f"ACTIVE_TASK_ID={active_task.get('id')}") >> $GITHUB_OUTPUT
+                  print(f"ACTIVE_TASK_TITLE={active_task.get('title')}") >> $GITHUB_OUTPUT
+                  print(f"ACTIVE_TASK_ASSIGNED={active_task.get('assigned_to')}") >> $GITHUB_OUTPUT
+                  print("::set-output name=has_active::true")
+                  sys.exit(0)
+              else:
+                  print("::set-output name=has_active::false")
+                  print("⚠️ No hay tarea activa (IN_PROGRESS)")
+                  sys.exit(1)
+          except Exception as e:
+              print(f"::set-output name=has_active::false")
+              print(f"⚠️ Error: {e}")
+              sys.exit(1)
+          EOF
+
+      - name: Show active task info
+        if: steps.validate-task.outputs.has_active == 'true'
+        run: |
+          echo "✅ Tarea activa encontrada:"
+          echo "   #${{ steps.validate-task.outputs.ACTIVE_TASK_ID }}: ${{ steps.validate-task.outputs.ACTIVE_TASK_TITLE }}"
+          echo "   Asignado a: ${{ steps.validate-task.outputs.ACTIVE_TASK_ASSIGNED }}"
+
+      - name: Fail if no active task
+        if: steps.find-tasks.outputs.exists == 'true' && steps.validate-task.outputs.has_active != 'true'
+        run: |
+          echo "❌ Error: No hay tarea activa en NestorBot"
+          echo "   Ejecuta: nestorbot task list --status=IN_PROGRESS"
+          exit 1
+
+      - name: Skip if no tasks file
+        if: steps.find-tasks.outputs.exists != 'true'
+        run: |
+          echo "ℹ️ No se encontró .antigravity/team/tasks.json - saltando validación"
+
+  check-blocked-tasks:
+    runs-on: ubuntu-latest
+    needs: validate-task
+    if: always()
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check for blocked tasks
+        id: blocked-check
+        run: |
+          if [ -f ".antigravity/team/tasks.json" ]; then
+            python3 << 'EOF'
+            import json
+            try:
+                with open(".antigravity/team/tasks.json") as f:
+                    data = json.load(f)
+                
+                blocked = [t for t in data.get('tasks', []) if t.get('status') == 'BLOCKED']
+                if blocked:
+                    print("BLOCKED_TASKS=true") >> $GITHUB_OUTPUT
+                    print("⚠️ Tareas bloqueadas encontradas:")
+                    for t in blocked:
+                        print(f"   #{t.get('id')}: {t.get('title')[:40]}")
+                else:
+                    print("BLOCKED_TASKS=false") >> $GITHUB_OUTPUT
+            except Exception as e:
+                print(f"Error: {e}")
+            EOF
+          fi
+
+      - name: Warn about blocked tasks
+        if: steps.blocked-check.outputs.BLOCKED_TASKS == 'true'
+        run: |
+          echo "⚠️ Hay tareas bloqueadas - considera resolver antes de merge"
