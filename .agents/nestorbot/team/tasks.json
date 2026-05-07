@@ -320,14 +320,16 @@
     {
       "id": 27,
       "title": "Optimizaci\u00f3n de queries Prisma y an\u00e1lisis de \u00edndices de DB",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "MEDIUM",
       "assigned_to": "DB",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T19:58:40.222623",
       "created_by": "NestorBot",
-      "updated_at": "2026-04-10T19:59:17.967567"
+      "updated_at": "2026-05-07T08:34:08.378351",
+      "last_commit": "000ff59",
+      "last_commit_msg": "chore: update task #26 status to REVIEW"
     },
     {
       "id": 28,
