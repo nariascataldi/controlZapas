@@ -3,24 +3,26 @@
     {
       "id": 14,
       "title": "Testing Responsive - Mobile 375x667",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "Frontend Tester",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-04T10:23:18.316834",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.701070"
     },
     {
       "id": 24,
       "title": "Testing responsive /vendedores.html en 5 viewports",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T19:58:19.264613",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.732077"
     },
     {
       "id": 24,
@@ -124,83 +126,91 @@
     {
       "id": 34,
       "title": "Mejorar manejo de errores en api.js para respuestas no-JSON",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "Frontend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T17:54:11.352281",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:42:00.834405"
     },
     {
       "id": 60,
       "title": "Testing responsive /login.html en 5 viewports",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "created_at": "2026-04-03T17:21:42.067745",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.760886"
     },
     {
       "id": 61,
       "title": "Testing responsive /dashboard.html en 5 viewports",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "created_at": "2026-04-03T17:21:42.069533",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.790556"
     },
     {
       "id": 62,
       "title": "Testing responsive /ventas.html en 5 viewports",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "created_at": "2026-04-03T17:21:42.071062",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.820263"
     },
     {
       "id": 63,
       "title": "Testing responsive /index.html en 5 viewports",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "created_at": "2026-04-03T17:21:42.073630",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.849873"
     },
     {
       "id": 64,
       "title": "Testing responsive /historial.html en 5 viewports",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "created_at": "2026-04-03T17:21:42.079655",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.878529"
     },
     {
       "id": 65,
       "title": "Testing responsive /stock.html en 5 viewports",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "created_at": "2026-04-03T17:21:42.080421",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.907371"
     },
     {
       "id": 66,
       "title": "Testing responsive /vendedores.html en 5 viewports",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "HIGH",
       "assigned_to": "FrontendTester",
       "dependencies": [],
       "created_at": "2026-04-03T17:21:42.082000",
-      "created_by": "NestorBot"
+      "created_by": "NestorBot",
+      "updated_at": "2026-05-07T08:41:20.936375"
     },
     {
       "id": 67,
@@ -216,24 +226,26 @@
     {
       "id": 68,
       "title": "Refactorizar stock.js - funci\u00f3n demasiado larga (861 l\u00edneas)",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "Frontend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:00.866045"
     },
     {
       "id": 69,
       "title": "Refactorizar historial.js - funci\u00f3n renderTable excesiva (676 l\u00edneas)",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "priority": "MEDIUM",
       "assigned_to": "Frontend",
       "dependencies": [],
       "plan_approved": false,
       "created_at": "2026-04-10T20:00:00Z",
-      "created_by": "opencode"
+      "created_by": "opencode",
+      "updated_at": "2026-05-07T08:42:00.894980"
     },
     {
       "id": 70,
