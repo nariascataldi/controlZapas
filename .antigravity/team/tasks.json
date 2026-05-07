@@ -31,7 +31,7 @@
     {
       "id": 25,
       "title": "Validacion Final y Certificacion A11y",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "MEDIUM",
       "assigned_to": "QA",
       "dependencies": [
@@ -41,7 +41,9 @@
       "details": "",
       "created_at": "2026-04-07T19:23:27.800815",
       "created_by": "Nestorbot",
-      "updated_at": "2026-04-10T19:59:17.911361"
+      "updated_at": "2026-05-07T08:10:26.235722",
+      "last_commit": "c859481",
+      "last_commit_msg": "feat: add NestorBot GitHub Actions + activate local hooks"
     },
     {
       "id": 31,
@@ -338,7 +340,7 @@
     },
     {
       "id": 68,
-      "title": "Refactorizar stock.js - función demasiado larga (861 líneas)",
+      "title": "Refactorizar stock.js - funci\u00f3n demasiado larga (861 l\u00edneas)",
       "status": "PENDING",
       "priority": "MEDIUM",
       "assigned_to": "Frontend",
@@ -349,7 +351,7 @@
     },
     {
       "id": 69,
-      "title": "Refactorizar historial.js - función renderTable excesiva (676 líneas)",
+      "title": "Refactorizar historial.js - funci\u00f3n renderTable excesiva (676 l\u00edneas)",
       "status": "PENDING",
       "priority": "MEDIUM",
       "assigned_to": "Frontend",
@@ -382,7 +384,7 @@
     },
     {
       "id": 72,
-      "title": "Corregir endpoint duplicado /export/pdf en export.js líneas 181-298 y 300-417",
+      "title": "Corregir endpoint duplicado /export/pdf en export.js l\u00edneas 181-298 y 300-417",
       "status": "PENDING",
       "priority": "HIGH",
       "assigned_to": "Backend",
@@ -404,7 +406,7 @@
     },
     {
       "id": 74,
-      "title": "Agregar validación campos requeridos en POST /api/productos",
+      "title": "Agregar validaci\u00f3n campos requeridos en POST /api/productos",
       "status": "PENDING",
       "priority": "MEDIUM",
       "assigned_to": "Backend",
@@ -415,7 +417,7 @@
     },
     {
       "id": 75,
-      "title": "Validación enum metodo_pago/estado en POST /api/ventas",
+      "title": "Validaci\u00f3n enum metodo_pago/estado en POST /api/ventas",
       "status": "PENDING",
       "priority": "MEDIUM",
       "assigned_to": "Backend",
@@ -437,7 +439,7 @@
     },
     {
       "id": 77,
-      "title": "Actualizar jest ^30.3.0 a versión estable",
+      "title": "Actualizar jest ^30.3.0 a versi\u00f3n estable",
       "status": "PENDING",
       "priority": "MEDIUM",
       "assigned_to": "Backend",
@@ -448,7 +450,7 @@
     },
     {
       "id": 78,
-      "title": "Agregar índice en Cliente.nombre para text search",
+      "title": "Agregar \u00edndice en Cliente.nombre para text search",
       "status": "PENDING",
       "priority": "MEDIUM",
       "assigned_to": "DB",
@@ -470,7 +472,7 @@
     },
     {
       "id": 80,
-      "title": "Agregar índice compuesto Venta(fecha, vendedorId)",
+      "title": "Agregar \u00edndice compuesto Venta(fecha, vendedorId)",
       "status": "PENDING",
       "priority": "LOW",
       "assigned_to": "DB",
@@ -539,7 +541,14 @@
     "Security"
   ],
   "github_integration": {
-    "workflows": [".github/workflows/nestorbot.yml", ".github/workflows/nestorbot-issues.yml"],
-    "hooks": [".git/hooks/pre-commit", ".git/hooks/pre-push", ".git/hooks/post-commit"]
+    "workflows": [
+      ".github/workflows/nestorbot.yml",
+      ".github/workflows/nestorbot-issues.yml"
+    ],
+    "hooks": [
+      ".git/hooks/pre-commit",
+      ".git/hooks/pre-push",
+      ".git/hooks/post-commit"
+    ]
   }
 }
